@@ -1,187 +1,411 @@
-📖 Overview
+# FinSight – Smart Financial Intelligence System
 
-FinSight is a full-stack personal finance application that goes beyond a basic expense tracker. It records income and expenses, manages budgets and goals, and uses data analysis and AI to answer questions like:
+\<p align="center">
 
-💸 Where is my money going?
-📈 Am I spending more than last month?
-🎯 Am I on track with my savings goals?
-🔮 What will next month's expenses look like?
+**An intelligent personal finance management and analytics platform**
 
-Design principle: all financial totals are computed deterministically with Pandas. The AI only explains those verified numbers, so it never invents figures.
+Track your money. Understand your spending. Make smarter financial decisions.
 
-✨ Features
-Core
-Feature	Description
-🔐 Authentication	Signup, login, logout with token-based auth
-🧾 Expense & Income Management	Add, edit, delete and view transactions
-🗂️ Categories	Food, Travel, Shopping, Education, Bills (customizable)
-📅 Transaction History	Date-wise records
-🔍 Search & Filters	Filter by date, amount, category, merchant or note
-🎯 Budgets	Monthly overall and per-category budgets with over-budget alerts
-📊 Dashboard	Income, expenses, balance and category breakdown chart
-📑 Reports	Monthly, quarterly and yearly summaries
-📤 Export	Download CSV and PDF
-🛡️ Data Isolation	Each user can only access their own records
-Intelligence
-Feature	Description
-🤖 AI Insights	Natural-language monthly summaries and a Q&A assistant
-🔮 Expense Forecasting	Moving-average and linear-trend baselines
-🚨 Anomaly Detection	Unusual amounts, duplicate entries and category spikes
-📷 Receipt Scanning (OCR)	Extracts amount, date and merchant, then suggests a category
-🏆 Goal Tracking	Target, deadline, progress % and monthly saving needed
-🏦 Multi-Account Support	Cash, bank, savings, credit card and wallet balances
-🔁 Transfers	Moving money between accounts is not counted as an expense
-🧠 Example: AI Insight
+\</p>
 
-User asks: "Why did I spend more this month compared to last month?"
+---
 
-FinSight responds:
+## 📌 About the Project
 
-Your spending increased by 18% compared to October. Food expenses increased by ₹1,500 and shopping expenses increased by ₹2,000.
+**FinSight** is a smart financial management system designed to help users track income, monitor expenses, manage budgets, and understand their financial habits through data analytics and AI-powered insights.
 
-The percentages and amounts come from Pandas. The LLM only writes the explanation.
+The application combines full-stack web development, data analysis, statistical forecasting, and optional AI-generated financial summaries to provide a centralized platform for personal finance management.
 
-🛠️ Tech Stack
-Layer	Technologies
-Frontend	React 18, Vite, Recharts, HTML5, CSS3, JavaScript (ES6+)
-Backend	Python, Django, Django REST Framework
-Database	SQLite (default), MySQL-ready
-Data & ML	Pandas, NumPy, Scikit-learn
-AI	Anthropic Claude API (optional)
-OCR	Tesseract, OpenCV
-Reports	ReportLab (PDF), Python csv
-🏗️ Architecture
-┌──────────────┐    REST/JSON     ┌────────────────────────┐
-│  React (UI)  │ ───────────────▶ │  Django REST Framework │
-│  Dashboard   │ ◀─────────────── │  Token Auth + Per-user │
-└──────────────┘                  │  Query Filtering       │
-                                  └───────────┬────────────┘
-                                              │
-              ┌───────────────────────────────┼───────────────────┐
-              ▼                               ▼                   ▼
-      ┌──────────────┐              ┌──────────────────┐   ┌────────────┐
-      │  Database    │              │ Analytics Engine │   │ OCR Engine │
-      │ SQLite/MySQL │              │ Pandas · NumPy   │   │ Tesseract  │
-      └──────────────┘              │ Forecast · Alerts│   │ + OpenCV   │
-                                    └────────┬─────────┘   └────────────┘
-                                             │ verified facts only
-                                             ▼
-                                    ┌──────────────────┐
-                                    │  LLM (optional)  │
-                                    │ Narrates results │
-                                    └──────────────────┘
-📁 Project Structure
-expense-tracker/
-├── backend/
-│   ├── manage.py
-│   ├── requirements.txt
-│   ├── config/              # Django settings and root URLs
-│   └── tracker/
-│       ├── models.py        # Account, Category, Transaction, Budget, Goal
-│       ├── serializers.py   # Validation and ownership checks
-│       ├── views.py         # API endpoints
-│       ├── analytics.py     # Pandas analytics, forecast, anomalies, AI
-│       └── urls.py
-├── frontend/
-│   ├── index.html
-│   ├── package.json
-│   └── src/
-│       ├── App.jsx          # Login, dashboard, transactions
-│       ├── main.jsx
-│       └── style.css
-├── database/
-│   └── schema.sql           # Reference MySQL schema
-└── README.md
-🚀 Getting Started
-Prerequisites
-Python 3.10+
-Node.js 18+
-Git
-1. Clone the repository
-bash
-git clone https://github.com/bhanusri-manukonda/expense-tracker.git
+Instead of simply recording transactions, FinSight helps users understand where their money goes, identify unusual spending patterns, and make informed financial decisions.
+
+## 🎯 Project Objectives
+
+- Simplify personal income and expense management.
+- Provide clear insights into monthly financial activities.
+- Monitor spending across different categories.
+- Identify unusual transactions and spending patterns.
+- Estimate future expenses using statistical techniques.
+- Generate downloadable financial reports.
+- Support better budgeting and saving decisions.
+
+## ✨ Key Features
+
+### 1. Personal Finance Management
+
+- User registration and login.
+- Secure token-based authentication.
+- Income and expense tracking.
+- Multiple financial accounts.
+- Transaction categorization.
+- Transaction history management.
+
+### 2. Financial Dashboard
+
+- Monthly income summary.
+- Total expense calculation.
+- Available balance overview.
+- Category-wise expense visualization.
+- Recent transaction records.
+
+### 3. Smart Budget Management
+
+- Create monthly budgets.
+- Set category-wise spending limits.
+- Monitor actual spending against budgets.
+- Identify budget overruns.
+
+### 4. Intelligent Financial Analytics
+
+- Monthly income and expense analysis.
+- Previous-month spending comparison.
+- Category-wise spending analysis.
+- Identification of unusual transactions.
+- Detection of possible duplicate expenses.
+- Spending trend analysis.
+
+### 5. Predictive Expense Analysis
+
+- Three-month moving average.
+- Linear trend-based expense estimation.
+- Monthly spending forecasts.
+- Historical spending analysis.
+
+*Forecasts are statistical estimates and depend on the availability and quality of historical data.*
+
+### 6. AI-Powered Financial Insights
+
+- Automatically generated financial summaries.
+- Personalized spending observations.
+- AI-assisted financial questions and answers.
+- Saving suggestions based on calculated financial information.
+
+**AI integration:** Anthropic API is optional. The application also provides a rule-based fallback when an API key is unavailable.
+
+### 7. Reports and Data Export
+
+- Export transaction records to CSV.
+- Generate PDF transaction reports.
+- Access financial records for further analysis.
+
+### 8. Additional Backend Capabilities
+
+- Financial goal management.
+- Receipt scanning using OCR.
+- Merchant and expense category suggestions.
+- Account transfers.
+
+*Some backend capabilities have API support but are not yet fully integrated into the current frontend.*
+
+---
+
+## 🛠️ Technology Stack
+
+| Domain                       | Technologies                      |
+| ---------------------------- | --------------------------------- |
+| Frontend                     | React.js, HTML5, CSS3, JavaScript |
+| Frontend Tool                | Vite                              |
+| Backend                      | Python, Django                    |
+| API Development              | Django REST Framework             |
+| Database                     | SQLite                            |
+| Data Analysis                | Pandas, NumPy                     |
+| Machine Learning / Analytics | Scikit-learn                      |
+| Data Visualization           | Recharts                          |
+| AI Integration               | Anthropic API                     |
+| OCR                          | Tesseract, Pytesseract, OpenCV    |
+| PDF Generation               | ReportLab                         |
+| Development Tools            | VS Code, Git, GitHub              |
+
+## 🏗️ System Architecture
+
+FinSight follows a full-stack architecture in which the React frontend communicates with the Django REST API.
+
+```text
+                 USER
+                   |
+                   v
+          REACT FRONTEND
+             (Vite)
+                   |
+                   v
+            REST API
+       (Django REST Framework)
+                   |
+          +--------+--------+
+          |        |        |
+          v        v        v
+       Finance  Analytics   AI
+       Manager  Engine    Insights
+          |        |        |
+          +--------+--------+
+                   |
+                   v
+              DATABASE
+               SQLite
+                   |
+                   v
+          FINANCIAL INSIGHTS
+          REPORTS & FORECASTS
+```
+
+## 📂 Project Structure
+
+```text
+Smart-Financial-Intelligence-System/
+│
+├── expense-tracker/
+│   │
+│   ├── frontend/
+│   │   ├── src/
+│   │   │   ├── App.jsx
+│   │   │   ├── main.jsx
+│   │   │   └── style.css
+│   │   ├── index.html
+│   │   ├── package.json
+│   │   └── vite.config.js
+│   │
+│   ├── backend/
+│   │   ├── config/
+│   │   │   ├── settings.py
+│   │   │   └── urls.py
+│   │   │
+│   │   ├── tracker/
+│   │   │   ├── models.py
+│   │   │   ├── views.py
+│   │   │   ├── serializers.py
+│   │   │   ├── analytics.py
+│   │   │   └── urls.py
+│   │   │
+│   │   ├── manage.py
+│   │   └── requirements.txt
+│   │
+│   ├── database/
+│   │   └── schema.sql
+│   │
+│   └── README.md
+```
+
+## ⚙️ Installation and Setup
+
+Follow these steps to run the project on your local machine.
+
+### Prerequisites
+
+Install the following before starting:
+
+- Python 3.10 or later
+- Node.js and npm
+- Git
+- Visual Studio Code
+
+### Step 1: Clone the Repository
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
+
+Navigate into the project:
+
+```bash
 cd expense-tracker
-2. Run the backend
-bash
+```
+
+### Step 2: Set Up the Backend
+
+Navigate to the backend folder:
+
+```bash
 cd backend
-pip install django djangorestframework django-cors-headers pandas numpy
-python manage.py makemigrations tracker
+```
+
+Create a virtual environment:
+
+```bash
+python -m venv venv
+```
+
+Activate it on Windows:
+
+```bash
+venv\Scripts\activate
+```
+
+Install the required packages:
+
+```bash
+pip install -r requirements.txt
+pip install django djangorestframework django-cors-headers
+```
+
+Apply database migrations:
+
+```bash
+python manage.py makemigrations
 python manage.py migrate
+```
+
+Start the Django development server:
+
+```bash
 python manage.py runserver
+```
 
-API runs at http://127.0.0.1:8000/api/
+Backend server:
 
-3. Run the frontend
-bash
-cd frontend
+`http://127.0.0.1:8000/`
+
+### Step 3: Set Up the Frontend
+
+Open another terminal and navigate to the frontend directory:
+
+```bash
+cd expense-tracker/frontend
+```
+
+Install dependencies:
+
+```bash
 npm install
+```
+
+Start the development server:
+
+```bash
 npm run dev
+```
 
-Open http://localhost:5173, click New here?, sign up, and start tracking.
+Frontend server:
 
-4. Optional features
-Feature	Install
-PDF export	pip install reportlab
-AI summaries & Q&A	pip install anthropic and set ANTHROPIC_API_KEY
-Receipt OCR	pip install pytesseract opencv-python-headless pillow and install the Tesseract program
-ML experiments	pip install scikit-learn
-🔌 API Reference
+`http://localhost:5173/`
 
-All endpoints (except signup and login) require the header Authorization: Token <your-token>.
+### Step 4: Optional AI Configuration
 
-Method	Endpoint	Description
-POST	/api/auth/signup/	Create account
-POST	/api/auth/login/	Get auth token
-POST	/api/auth/logout/	Invalidate token
-GET/POST	/api/transactions/	List (with filters) or create
-PUT/DELETE	/api/transactions/{id}/	Update or delete
-GET/POST	/api/accounts/	Accounts and balances
-GET/POST	/api/categories/	Categories
-GET/POST	/api/budgets/	Monthly budgets
-GET/POST	/api/goals/	Savings goals
-GET	/api/dashboard/	Summary, budgets, forecast, alerts
-GET	/api/reports/?period=monthly	monthly, quarterly or yearly
-GET	/api/insights/	AI monthly summary
-POST	/api/ask/	Ask a question about your finances
-GET	/api/export/csv/	Download CSV
-GET	/api/export/pdf/	Download PDF
-POST	/api/receipt/scan/	Upload a receipt image (OCR)
+To enable AI-generated financial insights, configure your Anthropic API key as an environment variable.
 
-Transaction filters: ?category=1&kind=expense&from=2026-11-01&to=2026-11-30&min=100&max=5000&q=swiggy
+Windows PowerShell:
 
-🔒 Security & Design Decisions
-Data isolation: every query is filtered by the logged-in user, and serializers reject accounts or categories belonging to other users.
-Deterministic money maths: totals are calculated in Pandas, never by an LLM.
-Transfers are not expenses: they are a separate transaction type, so reports stay accurate.
-Honest forecasting: predictions are simple baselines shown with a caveat, not claimed as accurate on small datasets.
-Anomalies are alerts, not accusations: an unusual transaction is not necessarily fraud, so users review and confirm.
-Secrets stay out of Git: API keys live in environment variables.
-🗺️ Roadmap
-[x] Authentication and per-user data isolation
-[x] Transactions, categories, budgets, goals, accounts
-[x] Dashboard, reports, CSV/PDF export
-[x] AI insights, forecasting, anomaly alerts, OCR endpoint
-[ ] Password-reset page
-[ ] Frontend screens for budgets, goals, accounts and receipt upload
-[ ] Isolation Forest anomaly model
-[ ] Category-wise forecasting
-[ ] Subscription detection
-[ ] Unit and API tests
-[ ] Docker setup and deployment
-📸 Screenshots
+```powershell
+$env:ANTHROPIC_API_KEY="YOUR_API_KEY"
+```
 
-Add screenshots here after running the app:
+Install the Anthropic Python package if necessary:
 
-![Dashboard](docs/dashboard.png)
+```bash
+pip install anthropic
+```
 
-👩‍💻 Author
+Restart the Django server after configuring the key.
 
-Bhanusri Manukonda Final-year B.Tech CSE student · Aspiring Software Developer
+### Step 5: Optional Receipt OCR Configuration
 
-GitHub LinkedIn
+Receipt scanning requires the Tesseract OCR application to be installed separately, in addition to the Python OCR dependencies.
 
-<div align="center">
+---
 
-⭐ If you like this project, give it a star on GitHub!
+## 🔌 Backend API Endpoints
 
-</div>
+| Method   | Endpoint             | Purpose                     |
+| -------- | -------------------- | --------------------------- |
+| POST     | `/api/auth/signup/`  | Register a user             |
+| POST     | `/api/auth/login/`   | Authenticate a user         |
+| POST     | `/api/auth/logout/`  | Log out                     |
+| GET/POST | `/api/accounts/`     | Manage accounts             |
+| GET/POST | `/api/categories/`   | Manage categories           |
+| GET/POST | `/api/transactions/` | Manage transactions         |
+| GET/POST | `/api/budgets/`      | Manage budgets              |
+| GET/POST | `/api/goals/`        | Manage financial goals      |
+| GET      | `/api/dashboard/`    | Retrieve dashboard data     |
+| GET      | `/api/reports/`      | Generate financial reports  |
+| GET      | `/api/insights/`     | Retrieve financial insights |
+| POST     | `/api/ask/`          | Ask financial questions     |
+| GET      | `/api/export/csv/`   | Export CSV reports          |
+| GET      | `/api/export/pdf/`   | Export PDF reports          |
+| POST     | `/api/receipt/scan/` | Scan receipts using OCR     |
+
+Authenticated endpoints use token-based authentication.
+
+---
+
+## 🧠 Intelligent Analytics Approach
+
+The system uses data analysis and statistical techniques to understand financial activities.
+
+| Technique            | Application                               |
+| -------------------- | ----------------------------------------- |
+| Pandas               | Transaction processing and grouping       |
+| NumPy                | Numerical calculations and trend analysis |
+| Moving Average       | Expense forecasting                       |
+| Linear Regression    | Spending trend estimation                 |
+| Statistical Analysis | Unusual expense identification            |
+| OCR                  | Extracting information from receipts      |
+| LLM Integration      | Natural-language financial summaries      |
+
+**Important:** Financial calculations are performed by the analytics engine. The optional AI component explains the computed results rather than independently calculating or inventing financial figures.
+
+---
+
+## 🚀 Future Enhancements
+
+The following improvements can extend FinSight into a more advanced financial intelligence platform:
+
+- [ ] Interactive financial dashboard with advanced charts.
+- [ ] Complete frontend integration for financial goals.
+- [ ] Receipt scanning and automatic transaction creation.
+- [ ] Advanced expense prediction using machine learning.
+- [ ] Personalized savings recommendations.
+- [ ] Recurring expense detection.
+- [ ] Bank statement import and transaction categorization.
+- [ ] Multi-currency support.
+- [ ] Email and notification alerts.
+- [ ] Mobile-responsive interface.
+- [ ] Cloud database integration.
+- [ ] Enhanced security and deployment configuration.
+
+## 🔐 Security Considerations
+
+- Token-based user authentication.
+- User-specific financial data filtering.
+- Validation of related financial records.
+- Password hashing through Django authentication.
+- Environment variables for external API credentials.
+
+Before production deployment, configure secure secret management, restricted CORS settings, HTTPS, production database credentials, and appropriate Django security settings.
+
+## 🎓 Project Information
+
+**Project Name:** FinSight – Smart Financial Intelligence System
+
+**Project Category:** Full Stack Web Development / Financial Technology
+
+**Project Type:** Personal Finance Management and Intelligent Analytics
+
+**Primary Programming Language:** Python and JavaScript
+
+**Architecture:** Full Stack Client–Server Architecture
+
+**Database:** SQLite
+
+## 👩‍💻 Developer
+
+**Bhanusri Manukonda**
+
+Computer Science and Engineering Student | Aspiring Software Developer
+
+**Technical Interests:**
+
+- Python Programming
+- Full Stack Web Development
+- Data Analytics
+- Artificial Intelligence
+- Database Management Systems
+
+**GitHub:** [Visit My GitHub Profile](https://github.com/bhanusri-manukonda)
+
+---
+
+## ⭐ Support
+
+If you find this project interesting, consider giving it a ⭐ on GitHub.
+
+Your feedback and suggestions are always welcome!
+
+**FinSight – Turn Financial Data into Smarter Decisions.**
